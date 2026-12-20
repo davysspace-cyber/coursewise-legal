@@ -21,44 +21,99 @@
       }
       body {
         margin: 0;
-        padding: 40px 20px;
+        padding: 16px 16px 36px;
         background: #000000;
         color: #fefffa;
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
           sans-serif;
         font-size: 16px;
-        line-height: 1.6;
+        line-height: 1.65;
       }
       a {
         color: #fefffa;
       }
-      .brand-dot {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        margin-right: 10px;
-        border-radius: 999px;
-        background: #d2fa00;
+      .brand {
+        display: flex;
+        align-items: center;
+        margin: 0 0 18px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid #233a4d;
+      }
+      .brand-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: #fefffa;
+        text-decoration: none;
+      }
+      .brand-logo {
+        flex-shrink: 0;
+        display: block;
+        width: 32px;
+        height: 32px;
+      }
+      .brand-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .brand-name {
+        color: #fefffa;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: 0.01em;
+      }
+      .brand-sub {
+        margin-top: 3px;
+        color: #aab7c5;
+        font-size: 9.5px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
       }
       h1 {
-        margin: 0 0 12px;
+        margin: 0 0 8px;
         font-size: 32px;
         line-height: 1.15;
       }
       p {
-        margin: 0 0 20px;
+        margin: 0 0 14px;
         color: #aab7c5;
       }
-      .eyebrow {
-        margin: 0 0 10px;
-        font-size: 12px;
-        font-weight: 600;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
+      .lede {
+        margin-bottom: 18px;
+      }
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin: 16px 0 4px;
+      }
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 12px;
+        background: #d2fa00;
+        color: #000000;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.25;
+        text-align: center;
+        text-decoration: none;
+      }
+      .button-quiet {
+        background: #061d33;
+        border: 1px solid #233a4d;
+        color: #fefffa;
       }
       footer {
-        margin-top: 40px;
-        padding-top: 24px;
+        margin-top: 24px;
+        padding-top: 20px;
         border-top: 1px solid #233a4d;
         color: #aab7c5;
         font-size: 14px;
@@ -72,40 +127,30 @@
         flex-wrap: wrap;
         gap: 0 20px;
       }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 28px 0 8px;
-      }
-      .button {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 52px;
-        padding: 0 24px;
-        background: #d2fa00;
-        color: #000000;
-        border-radius: 999px;
-        font-weight: 600;
-        text-decoration: none;
-      }
-      .button-quiet {
-        background: #061d33;
-        border: 1px solid #233a4d;
-        color: #fefffa;
+      @media (max-width: 319px) {
+        .actions {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
-    <link rel="stylesheet" href="./legal.css?v=3" />
+    <link rel="stylesheet" href="./legal.css?v=4" />
   </head>
   <body>
     <main class="wrap">
-      <a class="brand" href="./privacy.html" aria-label="Coursewise home">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span class="brand-name">Coursewise</span>
-      </a>
+      <header class="brand">
+        <a class="brand-link" href="./privacy.html" aria-label="Coursewise home">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="32" height="32" role="img" aria-label="Coursewise logo">
+            <path d="M 509.459,292.260 L 620.430,410.347 L 816.959,260.409" fill="none" stroke="#D2FA00" stroke-width="77.256" stroke-linecap="butt" stroke-linejoin="round"/>
+            <path d="M 143.508,639.066 L 417.124,415.430 L 600.099,603.488 L 880.492,394.252" fill="none" stroke="#D2FA00" stroke-width="77.256" stroke-linecap="butt" stroke-linejoin="round"/>
+            <path d="M 211.277,764.438 L 398.488,620.430 L 514.541,739.025" fill="none" stroke="#D2FA00" stroke-width="77.256" stroke-linecap="butt" stroke-linejoin="round"/>
+          </svg>
+          <span class="brand-text">
+            <span class="brand-name">Coursewise</span>
+            <span class="brand-sub">Your academic space</span>
+          </span>
+        </a>
+      </header>
 
-      <p class="eyebrow">Your academic space</p>
       <h1>Coursewise legal</h1>
       <p class="lede">Taking you to the Privacy Policy.</p>
 

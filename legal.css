@@ -11,8 +11,8 @@
   --muted: #aab7c5;
   --accent: #d2fa00;
   --border: #233a4d;
-  --radius-card: 20px;
-  --radius-note: 14px;
+  --radius-card: 18px;
+  --radius-note: 12px;
   --tap: 44px;
 }
 
@@ -30,7 +30,7 @@ html {
 
 body {
   margin: 0;
-  padding: clamp(24px, 5vw, 56px) clamp(16px, 5vw, 24px) clamp(48px, 8vw, 88px);
+  padding: clamp(20px, 4vw, 36px) clamp(16px, 4vw, 24px) clamp(28px, 5vw, 48px);
   background: var(--canvas);
   color: var(--text);
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -70,39 +70,55 @@ a:focus-visible {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: var(--tap);
-  margin-bottom: clamp(24px, 6vw, 40px);
+  min-height: 40px;
   color: var(--text);
   text-decoration: none;
 }
 
-.brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: var(--accent);
+.brand-logo {
+  flex-shrink: 0;
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .brand-name {
-  font-size: 16px;
+  color: #fefffa;
+  font-size: 17px;
   font-weight: 700;
+  line-height: 1.1;
   letter-spacing: 0.01em;
 }
 
-.eyebrow {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: 12px;
+.brand-sub {
+  margin-top: 3px;
+  color: #aab7c5;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  line-height: 1.1;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 h1 {
-  margin: 0 0 12px;
+  margin: 0 0 8px;
   font-size: clamp(30px, 6.4vw, 42px);
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -110,7 +126,7 @@ h1 {
 }
 
 h2 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-size: clamp(19px, 4.6vw, 21px);
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -118,13 +134,13 @@ h2 {
 }
 
 h3 {
-  margin: 28px 0 8px;
+  margin: 20px 0 6px;
   font-size: 17px;
   line-height: 1.4;
 }
 
 p {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   color: var(--muted);
 }
 
@@ -136,21 +152,21 @@ li strong {
 
 .lede {
   max-width: 62ch;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   font-size: clamp(16.5px, 4.2vw, 18px);
   line-height: 1.6;
 }
 
 .updated {
-  margin: 0 0 clamp(24px, 6vw, 32px);
+  margin: 0 0 14px;
   color: var(--muted);
   font-size: 13px;
   letter-spacing: 0.01em;
 }
 
 .card {
-  margin: 0 0 16px;
-  padding: clamp(20px, 5vw, 26px);
+  margin: 0 0 12px;
+  padding: clamp(16px, 4.4vw, 24px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
@@ -174,13 +190,13 @@ section[id] {
 }
 
 ul {
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   padding-left: 1.35em;
   color: var(--muted);
 }
 
 li {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 li:last-child {
@@ -201,7 +217,7 @@ li::marker {
 .steps li {
   position: relative;
   margin: 0;
-  padding: 14px 0 14px 46px;
+  padding: 12px 0 12px 44px;
   border-bottom: 1px solid var(--border);
   counter-increment: step;
 }
@@ -215,7 +231,7 @@ li::marker {
   content: counter(step);
   position: absolute;
   left: 0;
-  top: 14px;
+  top: 12px;
   display: grid;
   place-items: center;
   width: 30px;
@@ -230,8 +246,8 @@ li::marker {
 }
 
 .note {
-  margin: 18px 0 0;
-  padding: 16px 18px;
+  margin: 14px 0 0;
+  padding: 14px 16px;
   background: var(--raised);
   border: 1px solid var(--border);
   border-radius: var(--radius-note);
@@ -245,22 +261,25 @@ li::marker {
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 28px 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0 4px;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 52px;
-  padding: 0 24px;
+  min-height: var(--tap);
+  padding: 8px 12px;
   background: var(--accent);
-  color: var(--canvas);
-  border-radius: 999px;
-  font-weight: 600;
+  color: #000000;
+  border: 0;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
   letter-spacing: 0.01em;
   text-align: center;
   text-decoration: none;
@@ -269,13 +288,13 @@ li::marker {
 }
 
 .button:hover {
-  color: var(--canvas);
+  color: #000000;
   filter: brightness(0.95);
   text-decoration: none;
 }
 
 .button:focus-visible {
-  border-radius: 999px;
+  border-radius: 12px;
   outline-offset: 3px;
 }
 
@@ -291,8 +310,8 @@ li::marker {
 }
 
 footer {
-  margin-top: clamp(32px, 7vw, 48px);
-  padding-top: 24px;
+  margin-top: 24px;
+  padding-top: 20px;
   border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 14px;
@@ -317,23 +336,24 @@ footer nav a {
   min-height: var(--tap);
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
   body {
-    padding: 24px 16px 48px;
+    padding: 16px 16px 36px;
   }
 
   .card {
-    padding: 20px;
+    padding: 16px;
     border-radius: 16px;
   }
 
-  .button {
-    width: 100%;
-    padding: 0 20px;
-  }
-
   .steps li {
-    padding-left: 44px;
+    padding-left: 42px;
+  }
+}
+
+@media (max-width: 319px) {
+  .actions {
+    grid-template-columns: 1fr;
   }
 }
 
